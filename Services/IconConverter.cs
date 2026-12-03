@@ -25,7 +25,7 @@ namespace IconLibraryManager.Services
                     using SKBitmap resized = ResizeBitmap(sourceBitmap, size, size);
                     using SKImage image = SKImage.FromBitmap(resized);
                     using SKData encoded = image.Encode(SKEncodedImageFormat.Png, 100);
-                    
+
                     encodedImages.Add(encoded.ToArray());
                     resolutions.Add(size);
                 }
@@ -46,23 +46,24 @@ namespace IconLibraryManager.Services
 
             if (ext == ".svg")
             {
-                var svg = new Svg.Skia.SvgSvg();
-                if (svg.Load(path) is not null && svg.Picture is not null)
+                using var svg = new SKSvg();
+                SKPicture? picture = svg.Load(path);
+                if (picture is not null)
                 {
-                    var bounds = svg.Picture.CullRect;
+                    var bounds = picture.CullRect;
                     int w = (int)(bounds.Width > 0 ? bounds.Width : 256);
                     int h = (int)(bounds.Height > 0 ? bounds.Height : 256);
-                    
+
                     var surface = SKSurface.Create(new SKImageInfo(w, h, SKColorType.Bgra8888, SKAlphaType.Premul));
                     if (surface != null)
                     {
                         var canvas = surface.Canvas;
                         canvas.Clear(SKColors.Transparent);
-                        canvas.DrawPicture(svg.Picture);
+                        canvas.DrawPicture(picture);
                         canvas.Flush();
-                        
+
                         hasTransparency = true;
-                        SKImage img = surface.Snapshot();
+                        using SKImage img = surface.Snapshot();
                         return SKBitmap.FromImage(img);
                     }
                 }
