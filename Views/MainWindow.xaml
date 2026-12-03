@@ -1,0 +1,33 @@
+<Window x:Class="IconLibraryManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Icon Library Manager" Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource ForegroundColor}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Navigation / Header -->
+        <Border Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Margin="15,0">
+                <TextBlock Text="Icon Library Manager" VerticalAlignment="Center" FontSize="18" FontWeight="Bold" Margin="0,0,20,0"/>
+                <Button Content="Home" Margin="5" Padding="10,5"/>
+                <Button Content="Librerie" Margin="5" Padding="10,5"/>
+                <Button Content="Catalogo" Margin="5" Padding="10,5"/>
+                <Button Content="Importazione" Margin="5" Padding="10,5"/>
+                <Button Content="Backup" Margin="5" Padding="10,5"/>
+                <Button Content="Impostazioni" Margin="5" Padding="10,5"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <Grid Grid.Row="1" Margin="20">
+            <TextBlock Text="Benvenuto in Icon Library Manager. Seleziona una sezione dal menu superiore." 
+                       VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="16"/>
+        </Grid>
+    </Grid>
+</Window>
